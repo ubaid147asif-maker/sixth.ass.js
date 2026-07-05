@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping List</title>
+</head>
+
+<body>
+
+    <h1>Shopping List</h1>
+    <input type="text" id="item_input" placeholder="Enter Item" />
+    <button id="add_btn">Add Item</button>
+    <div id="container"></div>
+    <h3 id="total"></h3>
+</body>
+<script>
+
+let container = document.querySelector("#container");
+let item_input = document.querySelector("#item_input");
+let add_btn = document.querySelector("#add_btn");
+let total = document.querySelector("#total");
+let items = ["Milk", "Bread", "Eggs", "Rice", "Sugar"];
+
+function showItems()
+ {container.innerHTML = ""
+    for(let x = 0; x < items.length; x++) {
+        container.innerHTML += "<p>" + items[x] + "</p>";
+    }
+    total.innerHTML = "Total Items : " + items.length;
+}
+
+function addItem() {
+    let value = item_input.value;
+    if(value !== "") {
+        items.push(value);
+        showItems();
+        item_input.value = "";
+    }
+}
+add_btn.addEventListener("click", addItem);
+showItems();
+
+</script>
+</html>
